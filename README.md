@@ -1,84 +1,53 @@
-# 🌟 Hi, I'm Tommy131 (HanskiJay)
+# Hi, I'm Tommy131 · HanskiJay
 
 **🔨 Use a Hammer to create the world**
 
-[![GitHub followers](https://img.shields.io/github/followers/Tommy131?style=social)](https://github.com/Tommy131)
-[![Website](https://img.shields.io/badge/Website-hanskijay.dev-blue)](https://hanskijay.dev)
-[![Instagram](https://img.shields.io/badge/Instagram-jay.jay2045-E4405F)](https://www.instagram.com/jay.jay2045)
+我是全栈开发者，喜欢把自己每天遇到的问题做成实用工具，再把代码、文档和开发过程分享出来。
 
-🌍 **Location:** China & Germany
-⏰ **Timezone:** UTC+02:00
+Full-stack developer building practical tools for developers and sharing what I learn along the way.
 
-## 🚀 Featured Projects · 近期主推
+[个人博客 / Blog](https://www.hanskijay.dev/) · [GitHub 贡献 / Activity](https://github.com/Tommy131?tab=overview) · [全部仓库 / Repositories](https://github.com/Tommy131?tab=repositories)
+
+## 🚀 近期主推 · Featured projects
 
 ### [OwO! Git Agent](https://agent.owoserver.com/)
 
-面向 Claude Code 和 Codex 的本地开源 Git 客户端。用工作看板查看智能体正在做什么、哪些任务在等你确认。合并、变基和推送可以先在副本中演练，确认后再对真实仓库执行。支持 Windows 和 Linux。
+**看见智能体的进度，先演练 Git 操作，再确认执行。**
 
-An open-source desktop Git client for Claude Code and Codex on Windows and Linux. Follow agent activity, rehearse merges, rebases, and pushes in a copy, and review the plan before applying changes to your repository.
+面向 Claude Code 和 Codex 的本地开源 Git 客户端，支持 Windows 和 Linux。用看板查看任务进度，在副本中演练合并、变基和推送，再决定是否应用到真实仓库。
 
-[产品主页 / Product site](https://agent.owoserver.com/) · [GitHub](https://github.com/OwOTeam/OwO-Git-Agent) · [下载 / Download](https://github.com/OwOTeam/OwO-Git-Agent/releases/latest)
+An open-source desktop Git client for Claude Code and Codex. Track agent activity and rehearse merges, rebases, and pushes before applying them.
+
+[官网 / Website](https://agent.owoserver.com/) · [源码 / Source](https://github.com/OwOTeam/OwO-Git-Agent) · [下载 / Download](https://github.com/OwOTeam/OwO-Git-Agent/releases/latest)
 
 ### [OwO! Win Deployer](https://service.owoserver.com/products/deployer)
 
-Windows 装机与迁移工具，社区版源码公开。通过图形界面或命令行批量安装应用，把常用应用和配置还原到新电脑。两台 Windows 电脑在同一局域网配对后，还能共享键盘、鼠标和剪贴板，并互传文件。
+**换了新电脑，常用软件和配置一起搬过去。**
 
-A Windows setup and migration tool with a desktop app and CLI. Batch-install apps, restore your setup on a new PC, and share a keyboard, mouse, clipboard, and files between paired Windows PCs on the same local network. Source code is available for the Community Edition.
+通过图形界面或命令行批量安装 Windows 应用、还原配置。两台电脑在同一局域网配对后，还能共享键鼠、剪贴板和文件。社区版源码公开。
 
-[产品主页 / Product site](https://service.owoserver.com/products/deployer) · [GitHub](https://github.com/Tommy131/OwO-WinDeployer) · [下载 / Download](https://github.com/Tommy131/OwO-WinDeployer/releases/latest)
+A Windows setup and migration tool with batch app installs, settings restore, and keyboard, mouse, clipboard, and file sharing between PCs on a local network.
 
----
+[官网 / Website](https://service.owoserver.com/products/deployer) · [社区版源码 / Community source](https://github.com/Tommy131/OwO-WinDeployer) · [下载 / Download](https://github.com/Tommy131/OwO-WinDeployer/releases/latest)
 
-## 🚀 About Me
+## 🤝 一起做开源 · Open source
 
-我是一名全栈开发者，专注于创建高质量的开源项目和实用工具。我热衷于解决实际问题，并通过代码让生活更便利。
+我喜欢在 GitHub 上把软件的开发过程公开，从源码、使用指南到每次发布。尤其想听听工具在我自己的环境之外用得怎么样。复现一个问题、补一句文档、提一个 PR，都是实打实的贡献。
 
-I am a full-stack developer focused on creating high-quality open-source projects and practical tools. I am passionate about solving real-world problems and using code to make life more convenient.
+I publish source code, guides, and releases on GitHub. Bug reports, docs fixes, and pull requests are welcome.
 
-- 🌐 **Fields:** Web, API, Software, Hardware Development, System Tools, Security Tools, Full Stack
-- 📝 **Blog:** [hanskijay.dev](https://hanskijay.dev)
-- 📧 **Contact:** <support@owoblog.com>
+- **想试用或改进文档？** 从两份使用指南开始。[Git Agent 指南](https://github.com/OwOTeam/OwO-Git-Agent/wiki) · [Win Deployer 指南](https://github.com/Tommy131/OwO-WinDeployer/wiki)
+- **遇到问题或有想法？** 欢迎开 Issue，告诉我你想完成什么、用了哪个版本、在哪一步遇到了问题。[Git Agent Issues](https://github.com/OwOTeam/OwO-Git-Agent/issues) · [Win Deployer Issues](https://github.com/Tommy131/OwO-WinDeployer/issues)
 
-## 📈 GitHub Stats
+## 更多项目 · More projects
 
-<div align="center">
+- [**OwOFrame**](https://github.com/Tommy131/OwOFrame) · 轻量 PHP MVC 框架，包含路由、模板、模块和命令行工具。
+- [**KuaishouParser**](https://github.com/Tommy131/KuaishouParser) · 基于 OwOFrame 的快手短视频解析与批量下载工具。
+- [**OwO! FlightAssistant**](https://github.com/Tommy131/OwO-FlightAssistant) · 为 MSFS 和 X-Plane 提供实时遥测、导航数据和 Web 电子飞行包。
+- [**OwO! Host**](https://github.com/OwOTeam/OwO-Host) · 用浏览器监控 Windows 和 Linux 主机，管理网络服务和 VMware Workstation 虚拟机。
 
-![Tommy131's GitHub stats](https://github-readme-stats.vercel.app/api?username=Tommy131&show_icons=true&theme=radical&hide_border=true)
+另外还在做 [OwO! Recorder](https://record.owoserver.com) 和 [OwO! TravelAI](https://travelai.owoserver.com)，分别探索本地录音翻译和离线旅行辅助。
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Tommy131&layout=compact&theme=radical&hide_border=true)
+## 联系 · Contact
 
-</div>
-
-## 🔥 Other Projects
-
-- 🛩️ **[OwO! FlightAssistant](https://github.com/Tommy131/OwO-FlightAssistant)**: 一款开发强大的智能飞行助手，可跨平台运行，并且有 CLI + WebGUI两种模式可选。
-- 🛩️ **[OwO! Recorder](https://record.owoserver.com)**: 完全运行在个人本地设备的实时翻译系统。
-- 🛩️ **[OwO! TravelAI](https://travelai.owoserver.com)**: 完全运行在个人移动设备的、强大的、主攻离线模式场景下运行的智能旅游助手。
-- and some private repos...
-
-## 📦 Tech Stack & Tools
-
-### 🛠️ Frameworks & Tools
-
-| Category | Items |
-|----------|-------|
-| **Languages** | Go, PHP, Dart, JavaScript, Java, Shell, HTML/CSS, Python, TypeScript, C++, C, C#, SQL |
-| **Frameworks** | Gin, Laravel, Flutter, Node.js |
-| **Tools** | Git, Docker, OpenSSL, Linux/Windows, Nginx, MySQL, Redis, MongoDB, Cloudflare |
-| **Databases** | MySQL, Redis, MongoDB |
-
-## 🤝 Let's Connect
-
-* 💬 有技术问题？欢迎在我的项目中提交 **Issue**
-* 🌐 访问我的 **[个人博客](https://hanskijay.dev)** 了解更多技术干货
-* 📸 Instagram 上的生活碎片: **@jay.jay2045**
-
----
-
-<div align="center">
-
-**⚡ "用代码创造价值，用技术改变世界" ⚡**
-
-*Thanks for visiting! Feel free to explore my repositories and don't forget to star the ones you find useful!*
-
-</div>
+项目相关的问题欢迎在对应仓库交流。也可以通过 [邮件](mailto:support@owoblog.com) 或 [Instagram](https://www.instagram.com/jay.jay2045) 找到我。
