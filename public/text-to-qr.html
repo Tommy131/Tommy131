@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文本转二维码生成器 - 支持 JSON</title>
+    <!-- 引入 qrcodejs2.js 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs2@0.0.2/QRCode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-section, .preview-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .mode-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            resize: vertical;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            font-family: inherit;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .json-editor {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .json-editor.active {
+            display: block;
+        }
+
+        /* 控制输入区域显示/隐藏 */
+        #textInputSection {
+            display: block;
+        }
+
+        #textInputSection.hidden {
+            display: none;
+        }
+
+        #jsonEditorSection {
+            display: none;
+        }
+
+        #jsonEditorSection.active {
+            display: block;
+        }
+
+        .options {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .option-group {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .option-group label {
+            display: block;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        select, input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        select:focus, input[type="number"]:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e8eaed;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #dfe1e2;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(17, 153, 142, 0.4);
+        }
+
+        .preview-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+        }
+
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 250px;
+        }
+
+        .loading {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .error-message {
+            display: none;
+            color: #dc3545;
+            padding: 10px;
+            background: #f8d7da;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .info-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .info-section h4 {
+            color: #856404;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .info-section p {
+            color: #856404;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 12px;
+            background: #f8f9fa;
+        }
+
+        /* JSON Editor Styles */
+        .json-form {
+            display: grid;
+            grid-template-columns: 2fr 3fr auto;
+            gap: 10px;
+            margin-top: 15px;
+            align-items: end;
+        }
+
+        .json-form label {
+            font-size: 12px;
+            color: #666;
+            text-align: left;
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        .form-input {
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 13px;
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .json-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .btn-sm {
+            padding: 8px 12px;
+            font-size: 12px;
+            min-width: auto;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .json-list {
+            margin-top: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .json-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            gap: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .json-item:last-child {
+            border-bottom: none;
+        }
+
+        .json-item:hover {
+            background: #f8f9fa;
+        }
+
+        .json-item-label {
+            font-weight: 600;
+            color: #333;
+            flex: 1;
+        }
+
+        .json-item-value {
+            flex: 2;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            color: #666;
+            word-break: break-all;
+        }
+
+        .json-item-type {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .type-string {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .type-number {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .type-boolean {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .type-object {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+
+        .type-array {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .delete-btn {
+            padding: 6px 10px;
+            background: #ffebee;
+            color: #c62828;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #ffcdd2;
+        }
+
+        .import-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            border-left: 4px solid #2196f3;
+            margin-bottom: 20px; /* 增加底部间距 */
+        }
+
+        .import-section h4 {
+            color: #1565c0;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        .file-input-btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #2196f3;
+            color: white;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .file-input-btn:hover {
+            background: #1976d2;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 文本转二维码生成器</h1>
+            <p>支持 JSON 格式、文本等多种内容类型 - 所有转换都在您的浏览器中完成</p>
+        </div>
+
+        <div class="main-content">
+            <!-- 输入区域 -->
+            <div class="input-section">
+                <h2 class="section-title">📝 输入内容</h2>
+                
+                <!-- 模式切换 -->
+                <div class="mode-toggle">
+                    <button class="mode-btn active" id="textModeBtn" onclick="switchMode('text')">文本模式</button>
+                    <button class="mode-btn" id="jsonModeBtn" onclick="switchMode('json')">JSON 模式</button>
+                </div>
+
+                <!-- 文本输入 -->
+                <div id="textInputSection">
+                    <textarea id="textInput" placeholder="请输入要转换为二维码的文本..."></textarea>
+                    <div class="char-count"><span id="charCount">0</span> 字符</div>
+                </div>
+
+                <!-- JSON 编辑器 -->
+                <div id="jsonEditorSection" class="json-editor">
+                    <h4 style="margin-bottom: 15px; color: #333;">🔧 字段编辑</h4>
+                    
+                    <div class="json-form">
+                        <div>
+                            <label for="newKey">键名 (Key)</label>
+                            <input type="text" id="newKey" class="form-input" placeholder="例如：name">
+                        </div>
+                        <div>
+                            <label for="newValue">键值 (Value)</label>
+                            <input type="text" id="newValue" class="form-input" placeholder="输入值后按 Enter 添加">
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="addNewField()" style="flex: none; min-width: auto;">
+                            ➕ 添加字段
+                        </button>
+                    </div>
+
+                    <div class="json-actions">
+                        <button class="btn btn-secondary btn-sm" onclick="importJSONFromClipboard()">
+                            📋 粘贴剪贴板 JSON
+                        </button>
+                        <button class="btn btn-primary btn-sm" onclick="exportJSONToFile()">
+                            💾 导出为 JSON 文件
+                        </button>
+                        <button class="btn btn-secondary btn-sm" onclick="clearJSONFields()">
+                            🗑️ 清空所有字段
+                        </button>
+                    </div>
+
+                    <!-- 已添加的字段列表 -->
+                    <div id="jsonFieldsList" class="json-list">
+                        <div style="padding: 15px; text-align: center; color: #999;">
+                            暂无字段，点击上方"添加字段"按钮开始编辑
+                        </div>
+                    </div>
+
+                    <!-- JSON 预览区域 -->
+                    <div style="margin-top: 20px;">
+                        <label style="font-size: 13px; color: #666; margin-bottom: 8px; display: block;">JSON 预览</label>
+                        <textarea id="jsonPreview" readonly placeholder="JSON 数据将显示在这里..."></textarea>
+                    </div>
+
+                    <!-- 导入 JSON -->
+                    <div class="import-section">
+                        <h4>📥 导入 JSON</h4>
+                        <div class="file-input-wrapper">
+                            <button class="file-input-btn">选择 JSON 文件</button>
+                            <input type="file" id="jsonFileInput" accept=".json,application/json" onchange="importJSONFromFile()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 错误消息 -->
+                <div class="error-message" id="errorMessage"></div>
+
+                <!-- 选项区域 -->
+                <div class="options">
+                    <div class="option-group">
+                        <label for="qrColor">二维码颜色</label>
+                        <select id="qrColor">
+                            <option value="#000000">黑色 (默认)</option>
+                            <option value="#1e3a8a">深蓝色</option>
+                            <option value="#dc2626">红色</option>
+                            <option value="#16a34a">绿色</option>
+                            <option value="#7c3aed">紫色</option>
+                            <option value="#059669">青色</option>
+                            <option value="#db2777">粉色</option>
+                            <option value="#ea580c">橙色</option>
+                        </select>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="qrBgColor">背景颜色</label>
+                        <select id="qrBgColor">
+                            <option value="#ffffff">白色 (默认)</option>
+                            <option value="#f3f4f6">浅灰色</option>
+                            <option value="#eff6ff">淡蓝</option>
+                            <option value="#fef2f2">淡红</option>
+                            <option value="#f0fdf4">淡绿</option>
+                        </select>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="qrSize">二维码大小 (px)</label>
+                        <input type="number" id="qrSize" value="300" min="100" max="500" step="50">
+                    </div>
+
+                    <div class="option-group">
+                        <label for="qrType">内容类型</label>
+                        <select id="qrType">
+                            <option value="text">文本</option>
+                            <option value="url">URL/网址</option>
+                            <option value="email">邮箱</option>
+                            <option value="tel">电话号码</option>
+                            <option value="json" selected>JSON 数据</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 按钮组 -->
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="generateQRCode()">
+                        🔄 生成二维码
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearAll()">
+                        🗑️ 清空
+                    </button>
+                </div>
+
+                <div class="info-section">
+                    <h4>💡 使用提示</h4>
+                    <p id="helpText">• 支持文本、网址、邮箱、电话和 Wi-Fi 等多种格式<br>
+                       • 二维码颜色可自定义<br>
+                       • 生成的二维码可下载为图片文件</p>
+                </div>
+            </div>
+
+            <!-- 预览区域 -->
+            <div class="preview-section">
+                <h2 class="section-title">📷 二维码预览</h2>
+                <div class="preview-container">
+                    <div id="qrcode"></div>
+                    <div class="loading" id="loadingIndicator">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-success" onclick="downloadQRCode()">
+                        💾 下载二维码
+                    </button>
+                    <button class="btn btn-secondary" onclick="copyToClipboard()">
+                        📋 复制到剪贴板
+                    </button>
+                </div>
+
+                <div class="info-section">
+                    <h4>📊 信息</h4>
+                    <p id="qrInfo">暂无二维码生成</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 文本转二维码生成器 | 所有处理均在本地浏览器完成，数据不会上传到任何服务器</p>
+        </div>
+    </div>
+
+    <script>
+        // QRCode 实例
+        let qrcodeObj = null;
+
+        // JSON 字段存储
+        const jsonFields = [];
+
+        // 当前模式 - 必须在数组外声明，避免作用域问题
+        let currentMode = 'text';
+
+        // DOM 元素缓存
+        const domElements = {
+            textInput: document.getElementById('textInput'),
+            charCount: document.getElementById('charCount'),
+            qrColor: document.getElementById('qrColor'),
+            qrBgColor: document.getElementById('qrBgColor'),
+            qrSize: document.getElementById('qrSize'),
+            qrType: document.getElementById('qrType'),
+            qrcodeContainer: document.getElementById('qrcode'),
+            loadingIndicator: document.getElementById('loadingIndicator'),
+            errorMessage: document.getElementById('errorMessage'),
+            qrInfo: document.getElementById('qrInfo'),
+            
+            // JSON 编辑器 DOM
+            textInputSection: document.getElementById('textInputSection'),
+            jsonEditorSection: document.getElementById('jsonEditorSection'),
+            newKeyInput: document.getElementById('newKey'),
+            newValueInput: document.getElementById('newValue'),
+            jsonFieldsList: document.getElementById('jsonFieldsList'),
+            jsonPreview: document.getElementById('jsonPreview')
+        };
+
+        // 模式切换
+        function switchMode(mode) {
+            currentMode = mode;
+            
+            // 更新按钮状态
+            document.getElementById('textModeBtn').classList.toggle('active', mode === 'text');
+            document.getElementById('jsonModeBtn').classList.toggle('active', mode === 'json');
+            
+            // 切换输入区域 - 修复 bug：使用 classList 正确控制显示/隐藏
+            if (mode === 'text') {
+                domElements.textInputSection.classList.remove('hidden');
+                domElements.jsonEditorSection.classList.remove('active');
+                domElements.jsonEditorSection.style.display = 'none';
+                domElements.qrType.value = 'text';
+            } else {
+                domElements.textInputSection.classList.add('hidden');
+                domElements.jsonEditorSection.classList.add('active');
+                domElements.jsonEditorSection.style.display = 'block';
+                domElements.qrType.value = 'json';
+            }
+            
+            generateQRCode();
+        }
+
+        // 字符计数更新
+        domElements.textInput.addEventListener('input', updateCharCount);
+
+        function updateCharCount() {
+            domElements.charCount.textContent = domElements.textInput.value.length;
+        }
+
+        // ==================== JSON 相关函数 - 修复版 ====================
+
+        /**
+         * 添加新字段 - 核心修复函数
+         */
+        function addNewField() {
+            const key = domElements.newKeyInput.value.trim();
+            const value = domElements.newValueInput.value.trim();
+
+            // 验证输入
+            if (!key) {
+                showError('请输入键名');
+                return;
+            }
+
+            // 检查是否已存在相同键名
+            if (jsonFields.some(field => field.key === key)) {
+                showError('该键名已存在，请使用不同的键名');
+                return;
+            }
+
+            // 检测字段类型
+            const fieldType = detectType(value);
+
+            // 添加到数组 - 确保数据被正确存储
+            jsonFields.push({
+                key: key,
+                value: value,
+                type: fieldType
+            });
+
+            // 清空输入框
+            domElements.newKeyInput.value = '';
+            domElements.newValueInput.value = '';
+
+            // 立即渲染 - 确保界面更新
+            renderJSONFields();
+            updateJSONPreview();
+        }
+
+        /**
+         * 检测数据类型
+         */
+        function detectType(value) {
+            if (value === null || value === '') return 'string';
+            if (typeof value === 'object') return Array.isArray(value) ? 'array' : 'object';
+            if (typeof value === 'number') return 'number';
+            if (typeof value === 'boolean') return 'boolean';
+            return 'string';
+        }
+
+        /**
+         * 渲染 JSON 字段列表 - 确保正确更新 UI
+         */
+        function renderJSONFields() {
+            const listContainer = domElements.jsonFieldsList;
+            
+            // 如果没有字段，显示空状态
+            if (jsonFields.length === 0) {
+                listContainer.innerHTML = `
+                    <div style="padding: 15px; text-align: center; color: #999;">
+                        暂无字段，点击上方"添加字段"按钮开始编辑
+                    </div>
+                `;
+                return;
+            }
+            
+            // 使用模板字符串渲染所有字段
+            listContainer.innerHTML = jsonFields.map((field, index) => {
+                const typeClass = 'type-' + field.type;
+                const escapeHtml = (str) => {
+                    const div = document.createElement('div');
+                    div.textContent = str;
+                    return div.innerHTML;
+                };
+                
+                return `
+                    <div class="json-item" data-index="${index}">
+                        <span class="json-item-label">${escapeHtml(field.key)}</span>
+                        <span class="json-item-value">${escapeHtml(field.value)}</span>
+                        <span class="json-item-type ${typeClass}">${field.type}</span>
+                        <button class="delete-btn" onclick="deleteField(${index})">✕</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /**
+         * 删除字段
+         */
+        function deleteField(index) {
+            jsonFields.splice(index, 1);
+            renderJSONFields();
+            updateJSONPreview();
+        }
+
+        /**
+         * 清空所有 JSON 字段
+         */
+        function clearJSONFields() {
+            jsonFields.length = 0; // 清空数组
+            domElements.newKeyInput.value = '';
+            domElements.newValueInput.value = '';
+            renderJSONFields();
+            updateJSONPreview();
+        }
+
+        /**
+         * 更新 JSON 预览文本
+         */
+        function updateJSONPreview() {
+            if (jsonFields.length === 0) {
+                domElements.jsonPreview.value = '暂无数据...';
+                return;
+            }
+            
+            try {
+                const jsonObj = {};
+                jsonFields.forEach(field => {
+                    let value = field.value;
+                    // 尝试类型转换
+                    if (field.type === 'number') {
+                        value = Number(value);
+                    } else if (field.type === 'boolean') {
+                        value = value.toLowerCase() === 'true';
+                    } else if (field.type === 'object' || field.type === 'array') {
+                        try {
+                            value = JSON.parse(field.value);
+                        } catch (e) {}
+                    }
+                    jsonObj[field.key] = value;
+                });
+                
+                domElements.jsonPreview.value = JSON.stringify(jsonObj, null, 2);
+            } catch (e) {
+                domElements.jsonPreview.value = 'JSON 生成失败';
+            }
+        }
+
+        /**
+         * 导出 JSON 文件
+         */
+        function exportJSONToFile() {
+            if (jsonFields.length === 0) {
+                showError('没有可导出的数据');
+                return;
+            }
+            
+            try {
+                const jsonObj = {};
+                jsonFields.forEach(field => {
+                    let value = field.value;
+                    if (field.type === 'number') {
+                        value = Number(value);
+                    } else if (field.type === 'boolean') {
+                        value = value.toLowerCase() === 'true';
+                    } else if (field.type === 'object' || field.type === 'array') {
+                        try {
+                            value = JSON.parse(field.value);
+                        } catch (e) {}
+                    }
+                    jsonObj[field.key] = value;
+                });
+                
+                const jsonStr = JSON.stringify(jsonObj, null, 2);
+                const blob = new Blob([jsonStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `qr-data-${Date.now()}.json`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            } catch (e) {
+                showError('导出失败，请检查数据格式');
+            }
+        }
+
+        /**
+         * 从剪贴板导入 JSON
+         */
+        function importJSONFromClipboard() {
+            const jsonText = clipboardData.json || '';
+            if (!jsonText.trim()) {
+                showError('剪贴板中没有有效的 JSON 数据');
+                return;
+            }
+            
+            try {
+                const parsed = JSON.parse(jsonText);
+                parseJSONToFields(parsed);
+                showCopySuccess();
+            } catch (e) {
+                showError('无效的 JSON 格式，请检查语法');
+            }
+        }
+
+        /**
+         * 从文件导入 JSON
+         */
+        function importJSONFromFile() {
+            const file = document.getElementById('jsonFileInput').files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const jsonText = e.target.result;
+                    parseJSONToFields(JSON.parse(jsonText));
+                } catch (e) {
+                    showError('无效的 JSON 格式，请检查文件内容');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        /**
+         * 解析 JSON 数据为字段列表 - 修复版
+         */
+        function parseJSONToFields(data) {
+            jsonFields.length = 0; // 清空现有字段
+            
+            try {
+                // 验证输入数据
+                if (typeof data !== 'object' || data === null) {
+                    throw new Error('无效的 JSON 数据结构');
+                }
+                
+                // 确保是对象而不是数组
+                if (Array.isArray(data)) {
+                    throw new Error('当前版本暂不支持导入数组类型的 JSON，请使用对象格式');
+                }
+                
+                // 遍历对象的属性
+                for (const key in data) {
+                    // 确保键名存在且有效
+                    if (!data.hasOwnProperty(key)) continue;
+                    
+                    const value = data[key];
+                    if (value === undefined) continue; // 跳过 undefined 值
+                    
+                    const fieldType = detectType(value);
+                    jsonFields.push({
+                        key: String(key),
+                        value: JSON.stringify(value),
+                        type: fieldType,
+                        originalValue: value
+                    });
+                }
+            } catch (error) {
+                console.error('JSON 解析错误:', error);
+                showError('导入失败：' + error.message);
+                return;
+            }
+            
+            renderJSONFields();
+            updateJSONPreview();
+        }
+
+        // ==================== 其他功能函数 ====================
+
+        // 生成二维码
+        function generateQRCode() {
+            let text = '';
+            
+            if (currentMode === 'text') {
+                text = domElements.textInput.value.trim();
+                
+                if (!text) {
+                    showError('请输入要转换的文本内容');
+                    return;
+                }
+                
+                // 增加最大长度限制：普通文本支持到 4096 字符（QR Code 版本 40 高容错的最大数据容量）
+                const maxTextLength = 4096;
+                if (text.length > maxTextLength) {
+                    showError(`文本内容过长，最大支持 ${maxTextLength} 个字符。当前：${text.length} 字符`);
+                    return;
+                }
+                
+                // URL 自动补全
+                if (domElements.qrType.value === 'url' && !text.startsWith('http://') && !text.startsWith('https://')) {
+                    text = 'https://' + text;
+                }
+            } else {
+                // JSON 模式
+                if (jsonFields.length === 0) {
+                    showError('请至少添加一个字段或导入 JSON');
+                    return;
+                }
+                
+                try {
+                    const jsonObj = {};
+                    jsonFields.forEach(field => {
+                        let value = field.value;
+                        if (field.type === 'number') {
+                            value = Number(value);
+                        } else if (field.type === 'boolean') {
+                            value = value.toLowerCase() === 'true';
+                        } else if (field.type === 'object' || field.type === 'array') {
+                            try {
+                                value = JSON.parse(field.value);
+                            } catch (e) {}
+                        }
+                        jsonObj[field.key] = value;
+                    });
+                    
+                    text = JSON.stringify(jsonObj);
+                } catch (e) {
+                    showError('JSON 格式错误');
+                    return;
+                }
+            }
+
+            hideError();
+            showLoading(true);
+
+            try {
+                domElements.qrcodeContainer.innerHTML = '';
+
+                if (!text) {
+                    throw new Error('无内容可生成二维码');
+                }
+
+                // 使用 qrcodejs2.js 库生成二维码
+                const qr = new QRCode(domElements.qrcodeContainer, {
+                    text: text,
+                    width: parseInt(domElements.qrSize.value),
+                    height: parseInt(domElements.qrSize.value),
+                    colorDark: domElements.qrColor.value,
+                    colorLight: domElements.qrBgColor.value,
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+
+                showLoading(false);
+                updateQRInfo();
+            } catch (error) {
+                // 处理错误并显示友好提示
+                let errorMsg = error.message || '生成二维码失败';
+
+                if (errorMsg.includes('code length overflow') ||
+                    errorMsg.includes('Invalid code length') ||
+                    errorMsg.includes('Content too long')) {
+                    errorMsg = `内容过长 (${text.length} 字节)，超出二维码最大容量限制。请尝试：\n1. 减少内容长度\n2. 将二维码尺寸调大到 500px\n3. 降低容错级别`;
+                }
+
+                showError(errorMsg);
+                showLoading(false);
+            }
+        }
+
+        // 更新二维码信息
+        function updateQRInfo() {
+            const info = [];
+            
+            if (currentMode === 'text') {
+                info.push(`内容类型：文本`);
+            } else {
+                info.push(`内容类型：JSON 数据`);
+            }
+
+            info.push(`字段数量：${jsonFields.length || 0}`);
+            info.push(`尺寸：${domElements.qrSize.value} × ${domElements.qrSize.value}px`);
+            info.push(`容错级别：高 (30%)`);
+            
+            const estimatedSize = `${(domElements.qrSize.value * domElements.qrSize.value / 100) * 25}.KB`;
+            info.push(`估算大小：~${estimatedSize}`);
+
+            domElements.qrInfo.innerHTML = info.join('<br>');
+        }
+
+        // 下载二维码
+        function downloadQRCode() {
+            const img = document.querySelector('#qrcode img');
+
+            if (!img) {
+                showError('请先生成二维码');
+                return;
+            }
+
+            const link = document.createElement('a');
+            link.href = img.src;
+            link.download = `qr-code-${Date.now()}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // 复制到剪贴板
+        async function copyToClipboard() {
+            const img = document.querySelector('#qrcode img');
+
+            if (!img) {
+                showError('请先生成二维码');
+                return;
+            }
+
+            try {
+                const clipboardItem = new ClipboardItem({
+                    'image/png': await fetch(img.src).then(res => res.blob())
+                });
+
+                await navigator.clipboard.write([clipboardItem]);
+                showCopySuccess();
+            } catch (error) {
+                showError('复制失败，请尝试截图');
+            }
+        }
+
+        // 显示错误消息
+        function showError(message) {
+            domElements.errorMessage.textContent = message;
+            domElements.errorMessage.classList.add('show');
+        }
+
+        function hideError() {
+            domElements.errorMessage.classList.remove('show');
+        }
+
+        function showLoading(show) {
+            domElements.loadingIndicator.style.display = show ? 'block' : 'none';
+
+            if (show) {
+                domElements.qrcodeContainer.innerHTML = '';
+            } else {
+                // 不直接操作 style.display，让 QRCode.js 自动设置布局
+                domElements.qrcodeContainer.style.display = '';
+            }
+        }
+
+        function showCopySuccess() {
+            const originalText = domElements.qrInfo.textContent;
+            domElements.qrInfo.innerHTML = '<span style="color: #059669;">✓ 二维码已成功复制到剪贴板</span>';
+            
+            setTimeout(() => {
+                domElements.qrInfo.innerHTML = originalText;
+            }, 2000);
+        }
+
+        // 清空所有内容
+        function clearAll() {
+            domElements.textInput.value = '';
+            jsonFields.length = 0;
+            domElements.newKeyInput.value = '';
+            domElements.newValueInput.value = '';
+            domElements.qrcodeContainer.innerHTML = '';
+            
+            updateCharCount();
+            renderJSONFields();
+            updateJSONPreview();
+            domElements.qrInfo.textContent = '暂无二维码生成';
+            
+            domElements.qrColor.value = '#000000';
+            domElements.qrBgColor.value = '#ffffff';
+            domElements.qrSize.value = '300';
+        }
+
+        // 键盘快捷键支持
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                if (e.key === 'Enter') {
+                    generateQRCode();
+                } else if (e.key === 's') {
+                    e.preventDefault();
+                    downloadQRCode();
+                }
+            }
+            
+            // JSON 模式回车添加字段
+            if (currentMode === 'json' && e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                addNewField();
+            }
+        });
+
+        // Enter 键快速添加字段
+        domElements.newValueInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addNewField();
+            }
+        });
+
+        // 监听选项变化
+        [domElements.qrColor, domElements.qrBgColor, domElements.qrSize].forEach(select => {
+            select.addEventListener('change', function() {
+                if (domElements.textInput.value || jsonFields.length > 0 && currentMode === 'json') {
+                    generateQRCode();
+                }
+            });
+        });
+
+        // 初始化
+        updateCharCount();
+    </script>
+</body>
+</html>
