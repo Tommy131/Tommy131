@@ -1,3 +1,4 @@
+const { createHash } = require("node:crypto");
 const fs = require("fs");
 const path = require("path");
 const { excerpt, normalizeMarkdownDocument, parseFrontMatter } = require("./lib/markdown");
@@ -6,6 +7,11 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE_DOMAIN = "https://www.hanskijay.dev";
 const PUBLIC_ROOT = "public";
 const PUBLIC_DATA = "public/data/site.json";
+const SITE_SCRIPT = "assets/js/site.js";
+const SCRIPT_VERSION = createHash("sha256")
+  .update(fs.readFileSync(path.join(ROOT, PUBLIC_ROOT, SITE_SCRIPT)))
+  .digest("hex")
+  .slice(0, 12);
 const PRISM = `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>`;
@@ -167,7 +173,7 @@ function shell({ title, description, canonical, page, body }) {
     ${body}
     <button class="back-to-top" type="button" aria-label="返回顶部">↑</button>
     <footer class="site-footer"><p>© 2026 Tommy131 / HanskiJay. Built for GitHub Pages.</p></footer>
-    <script src="assets/js/site.js" defer></script>
+    <script src="${SITE_SCRIPT}?v=${SCRIPT_VERSION}" defer></script>
   </body>
 </html>
 `;
