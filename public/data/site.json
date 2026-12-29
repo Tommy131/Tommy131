@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T07:37:22.129Z",
+  "generatedAt": "2026-12-29T22:02:05.686Z",
   "site": {
     "title": "OwO Blog",
     "owner": "Tommy131 / HanskiJay",
@@ -9,7 +9,7 @@
     "hero": {
       "eyebrow": "Full-stack developer · Tool builder · Digital garden",
       "title": "用代码锻造工具，用工具创造世界。",
-      "lead": "这里收录了 26 篇文章，并继续记录 Go、PHP、JavaScript、系统工具、网络服务与安全实践。"
+      "lead": "这里收录了 29 篇文章，并继续记录 Go、PHP、JavaScript、系统工具、网络服务与安全实践。"
     },
     "projects": [
       {
@@ -149,6 +149,84 @@
     }
   ],
   "posts": [
+    {
+      "cid": "local-owo-win-deployer-03-two-pcs-20261229",
+      "title": "把鼠标推过屏幕边缘以后｜OwO! Win Deployer 开发记（三）",
+      "slug": "owo-win-deployer-03-two-pcs",
+      "date": "2026-12-29",
+      "modified": "2026-12-29",
+      "description": "记录 OwO! Win Deployer 怎样从局域网剪贴板走到双机键鼠、文件粘贴和桌宠同步，以及一个像素怎样让远端鼠标慢慢漂走。",
+      "excerpt": "新电脑装好以后，旧电脑有时还在桌上。两边都要用的时候，复制一段文字、传一个文件，甚至只是挪一下鼠标，都要换个地方操作。OwO! Win Deployer 先做了局域网剪贴板，到 v2.0.0，我把键鼠、文件和桌宠也接到同一套设备配对里。 两块屏幕怎么摆，鼠标就怎么走 两台 Windows 电脑输一次六位码配对，之后应用会自动重连。要共用键鼠，就在「我的设备」里把另一块屏幕拖到桌上的实际方向，再把鼠...",
+      "categories": [
+        {
+          "mid": "2",
+          "name": "技术杂谈",
+          "slug": "web",
+          "type": "category",
+          "description": null,
+          "count": 0,
+          "order": "2",
+          "parent": "0"
+        }
+      ],
+      "tags": [
+        "web"
+      ],
+      "body": "新电脑装好以后，旧电脑有时还在桌上。两边都要用的时候，复制一段文字、传一个文件，甚至只是挪一下鼠标，都要换个地方操作。OwO! Win Deployer 先做了局域网剪贴板，到 v2.0.0，我把键鼠、文件和桌宠也接到同一套设备配对里。\n\n## 两块屏幕怎么摆，鼠标就怎么走\n\n两台 Windows 电脑输一次六位码配对，之后应用会自动重连。要共用键鼠，就在「我的设备」里把另一块屏幕拖到桌上的实际方向，再把鼠标推过去。剪贴板、文件和键鼠各有各的开关，两台电脑都打开某项才会共享。\n\n![我的设备页面，左侧是各项共享开关，右侧把书房笔记本放在本机屏幕右边](assets/img/win-deployer/my-devices.webp)\n\n*项目演示截图。右边两块方框和桌上的屏幕位置对应，可以拖动，也可以用方向键调整。*\n\n试用时遇到过一个很奇怪的现象。另一台电脑的指针总朝一个方向多走一点，用了一会儿就能看出它在漂移。切过去以后，程序会把本机指针停到一个位置，再用后续的位移驱动另一台机器的指针。Windows 偶尔会把本机指针停在目标旁边一像素。如果一直按原本指定的位置计算，这一个像素就会反复发出去。\n\n后来我改成读回指针真正停住的位置，再从那里计算位移。网络断开时，键鼠约三秒后回到本机，手动也能用快捷键立刻切回来。切过去靠一个动作，切回来也得同样简单。[指针漂移修复](https://github.com/Tommy131/OwO-WinDeployer/commit/e49b91c) · [v2.0.0 发布说明](https://github.com/Tommy131/OwO-WinDeployer/releases/tag/v2.0.0)\n\n## 复制完还没粘贴，文件先留在原处\n\n最早两台电脑互传文件，要把文件送进「我的设备」里的发送框。v2.2.0 加了一条更熟悉的路：在一台电脑的资源管理器里复制，到另一台按 `Ctrl+V`。默认等用户真的粘贴时才传，进度、取消和重名处理沿用资源管理器的界面。也可以选复制时就传，等文件到达接收目录后再粘贴。\n\n联调时还有一次，配对明明在线，文件却只能往一个方向发。文件传输会另开连接，有 VPN 时，程序看到的对方地址有时走不通。现在发送方直连失败，就通过已经连着的设备会话请对方反过来建立文件连接。两个方向都不通，传输列表会写出原因。[文件连接修复](https://github.com/Tommy131/OwO-WinDeployer/commit/cd75641) · [v2.2.0 发布说明](https://github.com/Tommy131/OwO-WinDeployer/releases/tag/v2.2.0)\n\n## 桌宠搬家，日记也跟着走\n\n桌宠是这次改动里最有意思的一部分。到另一台电脑打几个字，鹦鹉就飞过去，仓鼠会钻地道，猫会爬过去。它一次只待在一台电脑上，但日记、零食和小窝要在两边对得上。\n\n![宠物小窝的演示界面，虎皮鹦鹉在金色鸟笼里，旁边能切换不同的家](assets/img/win-deployer/pet-house.webp)\n\n*项目演示截图。鹦鹉有自己的家，日记和养成进度随它在两台电脑之间同步。*\n\n关掉一台电脑，另一台还可以继续养。两台离线时各自记下的日记，重新连上后会合起来。只把桌宠的图像移过去容易，能让它到了另一台以后接着过原来的日子，才是这个功能最费心的地方。\n\n## 系列前两篇\n\n- [换台电脑，从一张软件清单开始](post.html?slug=owo-win-deployer-01-from-scratch)\n- [为什么装机工具会卡在「正在检测」](post.html?slug=owo-win-deployer-02-install-center)\n\n想看两台电脑实际怎么配合，可以从 [OwO! Win Deployer 产品页](https://service.owoserver.com/products/deployer) 打开演示。\n",
+      "url": "post.html?slug=owo-win-deployer-03-two-pcs"
+    },
+    {
+      "cid": "local-owo-win-deployer-02-install-center-20261229",
+      "title": "为什么装机工具会卡在「正在检测」｜OwO! Win Deployer 开发记（二）",
+      "slug": "owo-win-deployer-02-install-center",
+      "date": "2026-12-29",
+      "modified": "2026-12-29",
+      "description": "从哔哩哔哩直播姬被认成桌面客户端、离线检测卡住，到安装进度和界面重做，记录安装中心是怎么一点点改顺的。",
+      "excerpt": "仓库的第一个 Issue 说，电脑上只有哔哩哔哩直播姬，安装中心却把哔哩哔哩桌面客户端也标成了「已装」。两款软件的名字开头一样，而程序当时只看开头。这个判断会直接影响装机结果：被误判为已经安装的软件，批量安装时就会被跳过。 我先收紧了 Windows 软件列表里的名称匹配。按名称识别时，要么名字正好到这里结束，要么后面接的是空格。直播姬也单独加进了清单，各自按自己的名称和安装记录识别。第一个 Is...",
+      "categories": [
+        {
+          "mid": "2",
+          "name": "技术杂谈",
+          "slug": "web",
+          "type": "category",
+          "description": null,
+          "count": 0,
+          "order": "2",
+          "parent": "0"
+        }
+      ],
+      "tags": [
+        "web"
+      ],
+      "body": "仓库的第一个 Issue 说，电脑上只有哔哩哔哩直播姬，安装中心却把哔哩哔哩桌面客户端也标成了「已装」。两款软件的名字开头一样，而程序当时只看开头。这个判断会直接影响装机结果：被误判为已经安装的软件，批量安装时就会被跳过。\n\n我先收紧了 Windows 软件列表里的名称匹配。按名称识别时，要么名字正好到这里结束，要么后面接的是空格。直播姬也单独加进了清单，各自按自己的名称和安装记录识别。[第一个 Issue](https://github.com/Tommy131/OwO-WinDeployer/issues/1) · [识别修复](https://github.com/Tommy131/OwO-WinDeployer/commit/2290bae)\n\n## 一百多次查询，改成一次\n\n另一件事在断网时特别明显。安装中心想知道有哪些软件已经装好，就给清单里大约 150 个由 winget 管理的软件逐个发查询。每次启动 winget 都可能去联系软件源，电脑一离线，这些查询就成批等到超时。联网上也会出错。旧的单次超时是 8 秒，有时 winget 自己还没来得及返回，程序就把查询停了。\n\n7 月那次修改把检测改成每轮只执行一次 `winget list`，拿到已安装清单后，再在内存里逐项比对。那次提交记录的测试里，联网冷启动的一轮计划预览用了约 14 秒，旧方案光检测就可能超过 150 秒。断网时最多等这一轮查询，后续版本也补上了读取 Windows 注册表的备用路径。[检测优化提交](https://github.com/Tommy131/OwO-WinDeployer/commit/23e1739)\n\n## 哪一项卡住，就处理哪一项\n\n批量装软件的时候，浏览器已经装好了，下载到一半的工具却可能断线。以前只看一个总进度，很难决定是接着等，还是把整批停下来。现在进度页把成功、进行中、排队和失败分别列出来。暂时不想等某项，可以只跳过它。已经失败的也可以单独重试。程序中途退出，再打开时会把未完成的任务标成「已中断」。\n\n![运行进度页将成功、进行中、排队和失败分开，当前下载项显示百分比和下载速度](assets/img/win-deployer/progress.webp)\n\n*项目演示截图。Git 和两项运行环境已经完成，Apache Tomcat 还在下载。*\n\n卸载也给我上了一课。旧版在没有精确配置清单时，会把整个目录当作配置处理。LM Studio 的聊天、模型和登录信息因此可能一起被删。我把删除范围收回到明确列出的文件，确认框里的回车也改成取消。这个修复放进了 v1.11.0，发布说明开头就写了受影响的版本和操作。[卸载修复](https://github.com/Tommy131/OwO-WinDeployer/commit/762fdf0) · [v1.11.0 发布说明](https://github.com/Tommy131/OwO-WinDeployer/releases/tag/v1.11.0)\n\n## 给软件列表腾出地方\n\n12 月底的试用截图里，工具按钮、分类和视图切换加起来占了四行。装机时最常做的两件事是找软件和开始安装，我把它们留在首行，分类收进筛选，批量勾选和展开分类放进菜单。折叠起来的分类仍会显示已选数量，键盘也能走到每张软件卡片。\n\n![改版后的软件安装中心，顶部一行放搜索、筛选、更新、视图切换和安装按钮，下方直接显示软件卡片](assets/img/win-deployer/install-center.webp)\n\n*改版后的项目截图。对比第一篇的 v1.0.0，软件卡片上方少了几排控件。*\n\n同一轮试用还有张截图，WSL 页面凭空多出四个「发行版」。那台电脑其实一个也没装，列表里的四行是 Windows 给的说明。解析时加上退出状态和表头检查，再用「尚未安装发行版」的空页面接住这个结果。安装中心和 WSL 页的这两次修改，都是从用户实际看到的画面开始的。[试用反馈和验收记录](https://github.com/Tommy131/OwO-WinDeployer/blob/v2.1.0/docs/plans/2026-12-29-trial-feedback.md) · [v2.1.0 发布说明](https://github.com/Tommy131/OwO-WinDeployer/releases/tag/v2.1.0)\n\n## 接着读\n\n- [换台电脑，从一张软件清单开始](post.html?slug=owo-win-deployer-01-from-scratch)\n- [把鼠标推过屏幕边缘以后](post.html?slug=owo-win-deployer-03-two-pcs)\n",
+      "url": "post.html?slug=owo-win-deployer-02-install-center"
+    },
+    {
+      "cid": "local-owo-win-deployer-01-from-scratch-20261229",
+      "title": "换台电脑，从一张软件清单开始｜OwO! Win Deployer 开发记（一）",
+      "slug": "owo-win-deployer-01-from-scratch",
+      "date": "2026-12-29",
+      "modified": "2026-12-29",
+      "description": "回看 OwO! Win Deployer 怎样从 Windows 装机清单和命令行引擎起步，又怎样把应用安装、配置备份和恢复做成一条完整的流程。",
+      "excerpt": "新电脑开机以后，我想尽快回到能干活的状态。浏览器、Git、编辑器和终端得装回来，终端配色、快捷键和 Git 设置也得跟着走。软件清单可以记在一张纸上，真正动手时，每一项还得找下载地址、选版本，再回旧电脑翻一遍设置。 2026 年 6 月，我把这个问题做成了 WinDeploy，也就是后来改名的 OwO! Win Deployer。第一份设计把装机拆成了两件事：把软件装上，把设置搬过来。 先把装机写...",
+      "categories": [
+        {
+          "mid": "2",
+          "name": "技术杂谈",
+          "slug": "web",
+          "type": "category",
+          "description": null,
+          "count": 0,
+          "order": "2",
+          "parent": "0"
+        }
+      ],
+      "tags": [
+        "web"
+      ],
+      "body": "新电脑开机以后，我想尽快回到能干活的状态。浏览器、Git、编辑器和终端得装回来，终端配色、快捷键和 Git 设置也得跟着走。软件清单可以记在一张纸上，真正动手时，每一项还得找下载地址、选版本，再回旧电脑翻一遍设置。\n\n2026 年 6 月，我把这个问题做成了 WinDeploy，也就是后来改名的 OwO! Win Deployer。第一份设计把装机拆成了两件事：把软件装上，把设置搬过来。\n\n## 先把装机写成一张清单\n\n我先用 C# 写安装引擎，把软件名称、安装来源和识别方式都放进一份清单。大部分软件交给 Windows 的包管理器 winget，便携工具可以下载后解压，VS Code 扩展和 Conda 环境则各走自己的安装方式。碰到没有合适的自动安装入口的软件，安装中心也可以直接打开下载页。\n\n这样一来，新增一个通过 winget 分发的软件，通常只要给清单添一项。命令行可以先把一套开发机方案列出来，看看要装什么，确认以后才执行。后来做 WPF 桌面界面时，勾选软件和命令行用的是同一套安装逻辑。改了清单，两个入口一起生效。\n\n6 月 22 日，仓库里已经有了下面这张 v1.0.0 截图。安装中心能搜索、勾选和分组，右键菜单里有启动和卸载等操作。左边的「配置同步」和「导出」当时还是两个入口。\n\n![2026 年 6 月 22 日留档的 v1.0.0 安装中心，左侧分别列出配置同步和导出，右侧打开了软件卡片的菜单](assets/img/win-deployer/install-center-20260622.png)\n\n*早期开发截图，来自当时的 README 提交。*\n\n## 装好了，为什么还不像自己的电脑\n\n```bash\nGit 装上了，常用编辑器也能打开，可一进终端，熟悉的配置还在旧电脑上。路径也会跟着变。一台机器上在 D 盘的东西，到了新电脑上，可能连 D 盘都没有。早期的命令行方案已经把安装和配置分开处理，但到了桌面界面，用户还得先理解「导出」和「配置同步」分别管什么。\n```\n\n到 v1.8.0，我把这两个入口合成「备份与恢复」。在旧电脑上勾好要带走的设置，也可以加自己的文件，最后生成一个 ZIP。到了新电脑，程序按用户目录、文档和 AppData 等位置找落点。用户名变了，设置仍然能放到对应的位置。\n\n![新版备份与恢复的第一步，按编辑器、终端和开发环境等分组选择要备份的设置](assets/img/win-deployer/backup.webp)\n\n*项目演示截图。备份的第一步是选内容，画面里列着每项的文件数和大小。*\n\n恢复之前还有一页清单，列出哪些文件会新增、哪些会覆盖、哪些已经相同。只想带走终端设置，可以把编辑器那几项取消勾选。被覆盖的原文件会先留一份，恢复完发现不合适，还能撤销。\n\n这个流程里有过一个很具体的错误。备份里用占位符藏起密码，恢复时却曾把占位符当成新的值，盖掉目标电脑上的密码。修复以后，遇到打过码的字段就保留目标电脑已有的值。这样换台电脑能接着用熟悉的设置，在已经配置好的电脑上恢复，也能保留本机的密码。\n\n## 接着读\n\n- [为什么装机工具会卡在「正在检测」](post.html?slug=owo-win-deployer-02-install-center)\n- [把鼠标推过屏幕边缘以后](post.html?slug=owo-win-deployer-03-two-pcs)\n\n项目资料见 [v1.0.0 安装中心截图提交](https://github.com/Tommy131/OwO-WinDeployer/commit/1acb732) 和 [v1.8.0 发布说明](https://github.com/Tommy131/OwO-WinDeployer/releases/tag/v1.8.0)。\n",
+      "url": "post.html?slug=owo-win-deployer-01-from-scratch"
+    },
     {
       "cid": "local-owo-recorder-live-audio-20261026",
       "title": "OwO! Recorder 实时课堂链路：从浏览器音频到字幕事件",

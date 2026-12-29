@@ -1,5 +1,86 @@
 [
   {
+    "cid": "local-owo-win-deployer-03-two-pcs-20261229",
+    "slug": "owo-win-deployer-03-two-pcs",
+    "url": "post.html?slug=owo-win-deployer-03-two-pcs",
+    "title": "把鼠标推过屏幕边缘以后｜OwO! Win Deployer 开发记（三）",
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "commentsNum": "0",
+    "categories": [
+      {
+        "mid": "2",
+        "name": "技术杂谈",
+        "slug": "web",
+        "type": "category",
+        "description": null,
+        "count": 0,
+        "order": "2",
+        "parent": "0"
+      }
+    ],
+    "source": "data/content/posts/owo-win-deployer-03-two-pcs.md",
+    "description": "记录 OwO! Win Deployer 怎样从局域网剪贴板走到双机键鼠、文件粘贴和桌宠同步，以及一个像素怎样让远端鼠标慢慢漂走。",
+    "tags": [
+      "web"
+    ],
+    "excerpt": "新电脑装好以后，旧电脑有时还在桌上。两边都要用的时候，复制一段文字、传一个文件，甚至只是挪一下鼠标，都要换个地方操作。OwO! Win Deployer 先做了局域网剪贴板，到 v2.0.0，我把键鼠、文件和桌宠也接到同一套设备配对里。 两块屏幕怎么摆，鼠标就怎么走 两台 Windows 电脑输一次六位码配对，之后应用会自动重连。要共用键鼠，就在「我的设备」里把另一块屏幕拖到桌上的实际方向，再把鼠..."
+  },
+  {
+    "cid": "local-owo-win-deployer-02-install-center-20261229",
+    "slug": "owo-win-deployer-02-install-center",
+    "url": "post.html?slug=owo-win-deployer-02-install-center",
+    "title": "为什么装机工具会卡在「正在检测」｜OwO! Win Deployer 开发记（二）",
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "commentsNum": "0",
+    "categories": [
+      {
+        "mid": "2",
+        "name": "技术杂谈",
+        "slug": "web",
+        "type": "category",
+        "description": null,
+        "count": 0,
+        "order": "2",
+        "parent": "0"
+      }
+    ],
+    "source": "data/content/posts/owo-win-deployer-02-install-center.md",
+    "description": "从哔哩哔哩直播姬被认成桌面客户端、离线检测卡住，到安装进度和界面重做，记录安装中心是怎么一点点改顺的。",
+    "tags": [
+      "web"
+    ],
+    "excerpt": "仓库的第一个 Issue 说，电脑上只有哔哩哔哩直播姬，安装中心却把哔哩哔哩桌面客户端也标成了「已装」。两款软件的名字开头一样，而程序当时只看开头。这个判断会直接影响装机结果：被误判为已经安装的软件，批量安装时就会被跳过。 我先收紧了 Windows 软件列表里的名称匹配。按名称识别时，要么名字正好到这里结束，要么后面接的是空格。直播姬也单独加进了清单，各自按自己的名称和安装记录识别。第一个 Is..."
+  },
+  {
+    "cid": "local-owo-win-deployer-01-from-scratch-20261229",
+    "slug": "owo-win-deployer-01-from-scratch",
+    "url": "post.html?slug=owo-win-deployer-01-from-scratch",
+    "title": "换台电脑，从一张软件清单开始｜OwO! Win Deployer 开发记（一）",
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "commentsNum": "0",
+    "categories": [
+      {
+        "mid": "2",
+        "name": "技术杂谈",
+        "slug": "web",
+        "type": "category",
+        "description": null,
+        "count": 0,
+        "order": "2",
+        "parent": "0"
+      }
+    ],
+    "source": "data/content/posts/owo-win-deployer-01-from-scratch.md",
+    "description": "回看 OwO! Win Deployer 怎样从 Windows 装机清单和命令行引擎起步，又怎样把应用安装、配置备份和恢复做成一条完整的流程。",
+    "tags": [
+      "web"
+    ],
+    "excerpt": "新电脑开机以后，我想尽快回到能干活的状态。浏览器、Git、编辑器和终端得装回来，终端配色、快捷键和 Git 设置也得跟着走。软件清单可以记在一张纸上，真正动手时，每一项还得找下载地址、选版本，再回旧电脑翻一遍设置。 2026 年 6 月，我把这个问题做成了 WinDeploy，也就是后来改名的 OwO! Win Deployer。第一份设计把装机拆成了两件事：把软件装上，把设置搬过来。 先把装机写..."
+  },
+  {
     "cid": "local-owo-recorder-live-audio-20261026",
     "slug": "owo-recorder-live-audio-to-captions",
     "url": "post.html?slug=owo-recorder-live-audio-to-captions",
