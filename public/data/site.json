@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-26T19:54:06.926Z",
+  "generatedAt": "2026-12-29T07:37:22.129Z",
   "site": {
     "title": "OwO Blog",
     "owner": "Tommy131 / HanskiJay",
-    "domain": "https://owoblog.com",
+    "domain": "https://www.hanskijay.dev",
     "description": "Tommy131 / HanskiJay 的个人博客，记录全栈开发、系统工具、安全实践与生活碎片。",
     "hero": {
       "eyebrow": "Full-stack developer · Tool builder · Digital garden",
@@ -32,12 +32,6 @@
       },
       {
         "id": "04",
-        "title": "OwO-WinDeployer",
-        "description": "基于 WinPE 的离线 Windows 部署方案，关注批量部署和无人值守体验。",
-        "url": "https://github.com/Tommy131/OwO-WinDeployer"
-      },
-      {
-        "id": "05",
         "title": "OwO-FlightAssistant",
         "description": "跨平台命令行工具与 AI 助手，面向自动化任务、通知和批量操作。",
         "url": "https://github.com/Tommy131/OwO-FlightAssistant"

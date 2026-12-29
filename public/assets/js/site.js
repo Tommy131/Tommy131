@@ -277,16 +277,9 @@
 
   const postUrl = (post) => `post.html?slug=${encodeURIComponent(post.slug)}`;
 
-  const heroTitleHtml = (title) => {
-    const text = String(title || "");
-    const parts = text.split(/(?<=[，,])/).map((part) => part.trim()).filter(Boolean);
-    const lines = parts.length > 1 ? parts : [text];
-    return lines.map((line) => `<span class="hero-line">${escapeHtml(line)}</span>`).join("");
-  };
-
   const renderHome = (data) => {
-    const main = document.querySelector("[data-home-root]");
-    if (!main) return;
+    const feed = document.querySelector("[data-home-feed]");
+    if (!feed) return;
     const { site, posts, categories } = data;
     const chips = categories
       .map((cat) => `<button class="filter-chip" type="button" data-filter="${escapeHtml(cat.slug)}">${escapeHtml(cat.name)}</button>`)
@@ -311,31 +304,10 @@
     const oldestYear = String(posts[posts.length - 1]?.date || "").slice(0, 4);
     const archiveEyebrow = newestYear && oldestYear ? (newestYear === oldestYear ? newestYear : `${oldestYear}–${newestYear}`) : `${posts.length} 篇`;
 
-    main.innerHTML = `
-      <section class="hero section-frame" id="top">
-        <div class="hero-copy">
-          <p class="eyebrow">${escapeHtml(site.hero.eyebrow)}</p>
-          <h1 class="display">${heroTitleHtml(site.hero.title)}</h1>
-          <p class="hero-lead">${escapeHtml(site.hero.lead)}</p>
-          <div class="hero-actions"><a class="button primary" href="#blog">阅读文章</a><a class="button ghost" href="https://github.com/Tommy131" rel="me">GitHub</a></div>
-        </div>
-        <aside class="stamp-card">
-          <div class="avatar-slot">
-            <p class="avatar-bubble" data-avatar-bubble hidden></p>
-            <button class="avatar-hit" type="button" data-avatar-greet aria-label="和 Tommy 打个招呼">
-              <img class="hero-avatar" src="assets/img/avatar.jpg" alt="">
-            </button>
-            <div class="avatar-sparks" data-avatar-sparks aria-hidden="true"></div>
-          </div>
-          <p class="sr-only" role="status" data-avatar-status></p>
-          <p class="stamp-owner">${escapeHtml(site.owner)}</p>
-          <ul class="meridians"><li>China</li><li>Germany</li></ul>
-          <p class="stamp-meta">UTC+02</p>
-        </aside>
-      </section>
+    feed.innerHTML = `
       <section class="section-frame" id="blog"><div class="section-heading"><p class="eyebrow">${posts.length} notes</p><h2>最新文章</h2><p>这里会持续整理项目复盘、工程踩坑、工具设计和系统实践。</p></div><div class="filter-row"><button class="filter-chip active" type="button" data-filter="all">全部</button>${chips}</div><div class="filter-feedback"><p class="filter-status" role="status" data-filter-status></p><button class="button ghost" type="button" data-clear-filter hidden>查看全部</button></div><div class="blog-grid">${cards}</div></section>
       <section class="section-frame" id="archive"><div class="section-heading"><p class="eyebrow">${escapeHtml(archiveEyebrow)}</p><h2>全部归档</h2><p>按发布时间倒序排列，共 ${posts.length} 篇。</p></div><div class="archive-list">${archive}</div></section>
-      <section class="section-frame" id="projects"><div class="section-heading"><p class="eyebrow">${site.projects.length} tools</p><h2>精选项目</h2></div><div class="project-list">${projects}</div></section>`;
+      <section class="section-frame"><div class="section-heading"><h2>其他项目</h2></div><div class="project-list">${projects}</div></section>`;
   };
 
   const renderPost = (data) => {
@@ -563,15 +535,12 @@
     booting = true;
     try {
       const data = await loadSiteData();
-      if (document.body.dataset.page === "home") {
-        renderHome(data);
-        bindAvatarGreeting();
-      }
+      if (document.body.dataset.page === "home") renderHome(data);
       if (document.body.dataset.page === "post") renderPost(data);
       if (document.body.dataset.page === "about") renderAbout(data);
       initInteractions();
     } catch (error) {
-      const target = document.querySelector("main");
+      const target = document.querySelector("[data-home-feed]") || document.querySelector("main");
       if (document.body.dataset.page === "not-found") {
         initInteractions();
       } else if (target) {
@@ -587,5 +556,6 @@
     }
   };
 
+  bindAvatarGreeting();
   boot();
 })();

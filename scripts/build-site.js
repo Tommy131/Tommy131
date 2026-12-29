@@ -3,7 +3,7 @@ const path = require("path");
 const { excerpt, normalizeMarkdownDocument, parseFrontMatter } = require("./lib/markdown");
 
 const ROOT = path.resolve(__dirname, "..");
-const SITE_DOMAIN = "https://owoblog.com";
+const SITE_DOMAIN = "https://www.hanskijay.dev";
 const PUBLIC_ROOT = "public";
 const PUBLIC_DATA = "public/data/site.json";
 const PRISM = `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
@@ -108,7 +108,6 @@ function buildSiteJson(posts, categories) {
         ["OwO-Tool-Box", "个人万能工具箱，集成网络性能测试、系统优化脚本与开发辅助工具。", "https://github.com/Tommy131/OwO-Tool-Box"],
         ["KuaishouParser", "短视频解析工具，注重稳定 API、清晰边界和可维护的服务结构。", "https://github.com/Tommy131/KuaishouParser"],
         ["OpenSSL-Windows-Issuer", "用于自签发 Windows RDP 加密证书的脚本库，简化证书生成流程。", "https://github.com/Tommy131/OpenSSL-Windows-Issuer"],
-        ["OwO-WinDeployer", "基于 WinPE 的离线 Windows 部署方案，关注批量部署和无人值守体验。", "https://github.com/Tommy131/OwO-WinDeployer"],
         ["OwO-FlightAssistant", "跨平台命令行工具与 AI 助手，面向自动化任务、通知和批量操作。", "https://github.com/Tommy131/OwO-FlightAssistant"],
       ].map(([title, description, url], index) => ({ id: String(index + 1).padStart(2, "0"), title, description, url })),
       about: {
@@ -125,7 +124,7 @@ function buildSiteJson(posts, categories) {
   };
 }
 
-function shell({ title, description, page, body }) {
+function shell({ title, description, canonical, page, body }) {
   return `<!doctype html>
 <html lang="zh-CN">
   <head>
@@ -135,7 +134,9 @@ function shell({ title, description, page, body }) {
     <meta name="theme-color" content="#f3f5f8">
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${description}">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="website">${canonical ? `
+    <meta property="og:url" content="${canonical}">
+    <link rel="canonical" href="${canonical}">` : ""}
     <title>${title}</title>
     <link rel="icon" href="assets/img/logo.png">
     <link rel="preload" href="assets/fonts/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
@@ -172,12 +173,58 @@ function shell({ title, description, page, body }) {
 `;
 }
 
-function renderHome() {
+function renderHome({ hero, owner }) {
+  const heroTitle = hero.title.split(/(?<=[，,])/).map((line) => `<span class="hero-line">${escapeXml(line.trim())}</span>`).join("");
   return shell({
-    title: "OwO Blog | Tommy131 / HanskiJay",
-    description: "Tommy131 / HanskiJay 的个人博客，记录全栈开发、系统工具、安全实践与生活碎片。",
+    title: "OwO! Git Agent 与 OwO! Win Deployer | HanskiJay · OwO Blog",
+    description: "Tommy131 / HanskiJay 的产品与技术博客。OwO! Git Agent 是面向 Claude Code 和 Codex 的本地 Git 客户端，OwO! Win Deployer 用于 Windows 应用批量安装、配置迁移和双机共享。",
+    canonical: `${SITE_DOMAIN}/`,
     page: "home",
-    body: `<main id="main" data-home-root><p class="markdown-status" role="status">正在加载博客数据...</p></main>`,
+    body: `<main id="main">
+      <section class="hero section-frame" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">${escapeXml(hero.eyebrow)}</p>
+          <h1 class="display">${heroTitle}</h1>
+          <p class="hero-lead">${escapeXml(hero.lead)}</p>
+          <div class="hero-actions"><a class="button primary" href="#projects">查看主推产品</a><a class="button ghost" href="#blog">阅读文章</a><a class="button ghost" href="https://github.com/Tommy131" rel="me">GitHub</a></div>
+        </div>
+        <aside class="stamp-card">
+          <div class="avatar-slot">
+            <p class="avatar-bubble" data-avatar-bubble hidden></p>
+            <button class="avatar-hit" type="button" data-avatar-greet aria-label="和 Tommy 打个招呼">
+              <img class="hero-avatar" src="assets/img/avatar.jpg" alt="">
+            </button>
+            <div class="avatar-sparks" data-avatar-sparks aria-hidden="true"></div>
+          </div>
+          <p class="sr-only" role="status" data-avatar-status></p>
+          <p class="stamp-owner">${escapeXml(owner)}</p>
+          <ul class="meridians"><li>China</li><li>Germany</li></ul>
+          <p class="stamp-meta">UTC+02</p>
+        </aside>
+      </section>
+      <section class="section-frame" id="projects" aria-labelledby="featured-title">
+        <div class="section-heading"><h2 id="featured-title">近期主推产品</h2></div>
+        <div class="featured-projects">
+          <article class="featured-project">
+            <h3 lang="en">OwO! Git Agent</h3>
+            <p>面向 Claude Code 和 Codex 的本地 Git 客户端。查看智能体的任务进度，在副本中演练合并、变基和推送，再确认是否应用到真实仓库。支持 Windows 和 Linux。</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://agent.owoserver.com/">访问 OwO! Git Agent</a>
+              <a class="button ghost" href="https://github.com/OwOTeam/OwO-Git-Agent" aria-label="OwO! Git Agent 的 GitHub 仓库">GitHub</a>
+            </div>
+          </article>
+          <article class="featured-project">
+            <h3 lang="en">OwO! Win Deployer</h3>
+            <p>用图形界面或命令行批量安装 Windows 应用，把应用和配置还原到新电脑。两台 Windows 电脑在同一局域网配对后，可以共享键盘、鼠标和剪贴板，并互传文件。</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://service.owoserver.com/products/deployer">访问 OwO! Win Deployer</a>
+              <a class="button ghost" href="https://github.com/Tommy131/OwO-WinDeployer" aria-label="OwO! Win Deployer 的 GitHub 仓库">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <div data-home-feed><p class="markdown-status" role="status">正在加载博客数据...</p></div>
+    </main>`,
   });
 }
 
@@ -212,7 +259,7 @@ function renderSitemap(posts) {
   const latest = posts[0]?.modified || posts[0]?.date || "2026-07-11";
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${SITE_DOMAIN}/</loc><lastmod>${latest}</lastmod></url>
+  <url><loc>${SITE_DOMAIN}/</loc></url>
   <url><loc>${SITE_DOMAIN}/about.html</loc><lastmod>${latest}</lastmod></url>
 ${posts.map((post) => `  <url><loc>${SITE_DOMAIN}/post.html?slug=${escapeXml(post.slug)}</loc><lastmod>${post.modified || post.date}</lastmod></url>`).join("\n")}
 </urlset>
@@ -231,12 +278,12 @@ function build() {
   const siteJson = buildSiteJson(normalized, categories);
 
   write(PUBLIC_DATA, `${JSON.stringify(siteJson, null, 2)}\n`);
-  write(`${PUBLIC_ROOT}/index.html`, renderHome());
+  write(`${PUBLIC_ROOT}/index.html`, renderHome(siteJson.site));
   write(`${PUBLIC_ROOT}/post.html`, renderPost());
   write(`${PUBLIC_ROOT}/about.html`, renderAbout());
   write(`${PUBLIC_ROOT}/404.html`, renderNotFound());
   write(`${PUBLIC_ROOT}/sitemap.xml`, renderSitemap(normalized));
-  write(`${PUBLIC_ROOT}/robots.txt`, "User-agent: *\nAllow: /\nSitemap: https://owoblog.com/sitemap.xml\n");
+  write(`${PUBLIC_ROOT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE_DOMAIN}/sitemap.xml\n`);
   write(`${PUBLIC_ROOT}/.nojekyll`, "");
   updatePublicMetadata(normalized);
 

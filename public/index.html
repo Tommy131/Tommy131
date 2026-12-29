@@ -3,12 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Tommy131 / HanskiJay 的个人博客，记录全栈开发、系统工具、安全实践与生活碎片。">
+    <meta name="description" content="Tommy131 / HanskiJay 的产品与技术博客。OwO! Git Agent 是面向 Claude Code 和 Codex 的本地 Git 客户端，OwO! Win Deployer 用于 Windows 应用批量安装、配置迁移和双机共享。">
     <meta name="theme-color" content="#f3f5f8">
-    <meta property="og:title" content="OwO Blog | Tommy131 / HanskiJay">
-    <meta property="og:description" content="Tommy131 / HanskiJay 的个人博客，记录全栈开发、系统工具、安全实践与生活碎片。">
+    <meta property="og:title" content="OwO! Git Agent 与 OwO! Win Deployer | HanskiJay · OwO Blog">
+    <meta property="og:description" content="Tommy131 / HanskiJay 的产品与技术博客。OwO! Git Agent 是面向 Claude Code 和 Codex 的本地 Git 客户端，OwO! Win Deployer 用于 Windows 应用批量安装、配置迁移和双机共享。">
     <meta property="og:type" content="website">
-    <title>OwO Blog | Tommy131 / HanskiJay</title>
+    <meta property="og:url" content="https://www.hanskijay.dev/">
+    <link rel="canonical" href="https://www.hanskijay.dev/">
+    <title>OwO! Git Agent 与 OwO! Win Deployer | HanskiJay · OwO Blog</title>
     <link rel="icon" href="assets/img/logo.png">
     <link rel="preload" href="assets/fonts/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/styles.css">
@@ -37,7 +39,51 @@
       </nav>
       <div class="reading-progress" data-reading-progress hidden><span></span></div>
     </header>
-    <main id="main" data-home-root><p class="markdown-status" role="status">正在加载博客数据...</p></main>
+    <main id="main">
+      <section class="hero section-frame" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">Full-stack developer · Tool builder · Digital garden</p>
+          <h1 class="display"><span class="hero-line">用代码锻造工具，</span><span class="hero-line">用工具创造世界。</span></h1>
+          <p class="hero-lead">这里收录了 26 篇文章，并继续记录 Go、PHP、JavaScript、系统工具、网络服务与安全实践。</p>
+          <div class="hero-actions"><a class="button primary" href="#projects">查看主推产品</a><a class="button ghost" href="#blog">阅读文章</a><a class="button ghost" href="https://github.com/Tommy131" rel="me">GitHub</a></div>
+        </div>
+        <aside class="stamp-card">
+          <div class="avatar-slot">
+            <p class="avatar-bubble" data-avatar-bubble hidden></p>
+            <button class="avatar-hit" type="button" data-avatar-greet aria-label="和 Tommy 打个招呼">
+              <img class="hero-avatar" src="assets/img/avatar.jpg" alt="">
+            </button>
+            <div class="avatar-sparks" data-avatar-sparks aria-hidden="true"></div>
+          </div>
+          <p class="sr-only" role="status" data-avatar-status></p>
+          <p class="stamp-owner">Tommy131 / HanskiJay</p>
+          <ul class="meridians"><li>China</li><li>Germany</li></ul>
+          <p class="stamp-meta">UTC+02</p>
+        </aside>
+      </section>
+      <section class="section-frame" id="projects" aria-labelledby="featured-title">
+        <div class="section-heading"><h2 id="featured-title">近期主推产品</h2></div>
+        <div class="featured-projects">
+          <article class="featured-project">
+            <h3 lang="en">OwO! Git Agent</h3>
+            <p>面向 Claude Code 和 Codex 的本地 Git 客户端。查看智能体的任务进度，在副本中演练合并、变基和推送，再确认是否应用到真实仓库。支持 Windows 和 Linux。</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://agent.owoserver.com/">访问 OwO! Git Agent</a>
+              <a class="button ghost" href="https://github.com/OwOTeam/OwO-Git-Agent" aria-label="OwO! Git Agent 的 GitHub 仓库">GitHub</a>
+            </div>
+          </article>
+          <article class="featured-project">
+            <h3 lang="en">OwO! Win Deployer</h3>
+            <p>用图形界面或命令行批量安装 Windows 应用，把应用和配置还原到新电脑。两台 Windows 电脑在同一局域网配对后，可以共享键盘、鼠标和剪贴板，并互传文件。</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://service.owoserver.com/products/deployer">访问 OwO! Win Deployer</a>
+              <a class="button ghost" href="https://github.com/Tommy131/OwO-WinDeployer" aria-label="OwO! Win Deployer 的 GitHub 仓库">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <div data-home-feed><p class="markdown-status" role="status">正在加载博客数据...</p></div>
+    </main>
     <button class="back-to-top" type="button" aria-label="返回顶部">↑</button>
     <footer class="site-footer"><p>© 2026 Tommy131 / HanskiJay. Built for GitHub Pages.</p></footer>
     <script src="assets/js/site.js" defer></script>
