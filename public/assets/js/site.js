@@ -442,10 +442,11 @@
 
   const bindAvatarGreeting = () => {
     const button = document.querySelector("[data-avatar-greet]");
+    if (!button || button.dataset.bound === "true") return;
+
     const bubble = document.querySelector("[data-avatar-bubble]");
     const status = document.querySelector("[data-avatar-status]");
     const sparks = button.parentElement?.querySelector("[data-avatar-sparks]");
-    if (!button || button.dataset.bound === "true") return;
     button.dataset.bound = "true";
     let lastGreeting = "";
     let bubbleTimer = 0;
